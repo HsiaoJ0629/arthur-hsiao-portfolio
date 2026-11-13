@@ -111,10 +111,6 @@ AppComponent
   - The secret is generated only in the browser (`afterNextRender`), so the prerendered HTML never contains one. A one-second timer runs outside the Angular zone, and state updates go through `zone.run`.
   - The clock is the injectable `CLOCK` token, so specs can pin the time.
 
-### Unused code
-
-- `SideMenuComponent` (Material sidenav layout) is no longer used anywhere. It is left over from the older multi-page layout.
-
 ---
 
 ## Data layer
