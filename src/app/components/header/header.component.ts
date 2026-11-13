@@ -26,6 +26,14 @@ export class HeaderComponent implements OnDestroy {
     this.sub.unsubscribe();
   }
 
+  /** Runs only on click, so it is safe with prerendering. index.html applies the stored theme before paint. */
+  toggleTheme(): void {
+    const root = document.documentElement;
+    const next = root.dataset['theme'] === 'dark' ? 'light' : 'dark';
+    root.dataset['theme'] = next;
+    try { localStorage.setItem('theme', next); } catch { /* private mode: the choice is not saved */ }
+  }
+
   private isDemoUrl(url: string): boolean {
     const path = url.split(/[?#]/)[0];
     return DEMO_PATHS.includes(path);

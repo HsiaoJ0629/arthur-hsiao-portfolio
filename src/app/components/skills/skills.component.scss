@@ -68,7 +68,7 @@
   &.on {
     background: var(--accent);
     border-color: var(--accent);
-    color: var(--on-dark);
+    color: var(--on-fill);
   }
 
   &.on:hover { background: var(--accent-hover); border-color: var(--accent-hover); }

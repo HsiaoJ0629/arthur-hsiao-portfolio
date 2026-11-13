@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MAILTO, PROFILE } from '../../profile';
 
 @Component({
   selector: 'app-contact',
@@ -6,11 +7,9 @@ import { Component } from '@angular/core';
   styleUrl: './contact.component.scss'
 })
 export class ContactComponent {
-  email = 'arthur.hsiao0629@gmail.com';
-  linkedInUrl = 'https://www.linkedin.com/in/arthur-hsiao-2874bb172/';
+  email = PROFILE.email;
+  linkedInUrl = PROFILE.linkedInUrl;
+  githubUrl = PROFILE.githubUrl;
+  mailto = MAILTO;
   year = new Date().getFullYear();
-
-  get mailto(): string {
-    return `mailto:${this.email}?subject=${encodeURIComponent('Portfolio Contact')}`;
-  }
 }

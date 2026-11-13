@@ -7,8 +7,9 @@
         I build dependable software for <span class="accent">finance</span> and <span class="accent">healthcare</span>.
       </h1>
       <p class="lede hero-lede">
-        Six years designing and shipping scalable, secure systems end to end — Spring Boot and Node.js services,
-        Angular front ends, and the databases and cloud infrastructure underneath.
+        Six-plus years designing and shipping scalable, secure systems end to end — Spring Boot and Node.js services,
+        Angular front ends, and the databases and cloud infrastructure underneath. I build with
+        <a routerLink="/home" fragment="ai">Claude Code</a> as my coding agent, and review and test everything before it ships.
       </p>
       <div class="hero-actions">
         <a class="btn-pill primary" routerLink="/home" fragment="experience">
@@ -17,6 +18,13 @@
         </a>
         <a class="btn-pill outline" routerLink="/home" fragment="demos">Try the live demos</a>
       </div>
+      <p class="hero-contact">
+        <span>Brisbane, Australia · Australian citizen</span>
+        <a [href]="mailto">{{ profile.email }}</a>
+        <a [href]="profile.linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+        <a [href]="profile.githubUrl" target="_blank" rel="noopener">GitHub</a>
+        <button type="button" class="no-print" (click)="print()">Print / save as PDF</button>
+      </p>
     </div>
 
     <figure class="code-card" aria-label="Profile summary written as code">
@@ -31,6 +39,7 @@
   frontend: [<span class="s">'Angular'</span>, <span class="s">'TypeScript'</span>],
   data: [<span class="s">'MySQL'</span>, <span class="s">'PostgreSQL'</span>],
   ships: [<span class="s">'Docker'</span>, <span class="s">'AWS'</span>],
+  buildsWith: [<span class="s">'Claude Code'</span>, <span class="s">'MCP'</span>],
   alsoMentors: <span class="k">true</span>,
 {{ '}' }};</code></pre>
     </figure>
@@ -51,7 +60,7 @@
   <div class="page-wrap section stack">
     <div class="section-head">
       <div class="head-copy">
-        <span class="eyebrow accent-eyebrow">01 — Services</span>
+        <span class="eyebrow accent-eyebrow">01 — Capabilities</span>
         <h2 class="h2">What I do</h2>
       </div>
       <p class="muted">Across the whole stack, from the API contract to the pixel — and the pipeline that ships it.</p>
@@ -71,15 +80,18 @@
 <!-- Experience: summary, skills filter, work history -->
 <app-about></app-about>
 
+<!-- Working with AI: Claude Code workflow + AH Dev Studio -->
+<app-ai-workflow></app-ai-workflow>
+
 <!-- Live demos -->
 <section id="demos" class="demos-band on-dark">
   <div class="page-wrap section stack">
     <div class="section-head">
       <div class="head-copy">
-        <span class="eyebrow accent-eyebrow">03 — Live demos</span>
+        <span class="eyebrow accent-eyebrow">04 — Live demos</span>
         <h2 class="h2">Working code, not screenshots</h2>
       </div>
-      <p>Both run entirely in your browser. Open one and try it.</p>
+      <p>Both run entirely in your browser. Open one and try it, or <a [href]="profile.sourceUrl" target="_blank" rel="noopener">read the source on GitHub</a>.</p>
     </div>
 
     <div class="demos">
@@ -96,7 +108,7 @@
           <div class="row"><span>Powder Canister</span><span>$14.99</span><span>89</span></div>
         </div>
         <div class="demo-copy">
-          <span class="eyebrow accent-eyebrow">01 · Full stack</span>
+          <span class="eyebrow accent-eyebrow">01 · Front end</span>
           <h3 class="demo-title">Product management system</h3>
           <p>Search, sort, page through and edit products against a live REST API — built with Angular and Angular Material.</p>
         </div>
@@ -115,9 +127,9 @@
       <a class="demo-card" routerLink="/mfa-demo">
         <div class="preview otp-preview" aria-hidden="true">
           <svg width="88" height="88" viewBox="0 0 88 88">
-            <circle cx="44" cy="44" r="38" fill="none" stroke="#EEF2F6" stroke-width="8"/>
-            <circle cx="44" cy="44" r="38" fill="none" stroke="#0061A3" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="80" transform="rotate(-90 44 44)"/>
-            <text x="44" y="51" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="500" fill="#0B1B2E">20s</text>
+            <circle cx="44" cy="44" r="38" fill="none" style="stroke: var(--chip)" stroke-width="8"/>
+            <circle cx="44" cy="44" r="38" fill="none" style="stroke: var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="80" transform="rotate(-90 44 44)"/>
+            <text x="44" y="51" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="20" font-weight="500" style="fill: var(--ink)">20s</text>
           </svg>
           <div class="otp">
             <span class="otp-label">Current code · SHA-1</span>

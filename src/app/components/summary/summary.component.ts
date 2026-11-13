@@ -7,7 +7,8 @@ import { Component } from '@angular/core';
 })
 export class SummaryComponent {
   summary =
-    'I specialise in Java, Angular, Spring Boot and MySQL, using them to build solutions that improve ' +
-    'business performance. I enjoy mentoring junior developers and building a collaborative team, ' +
-    'and I care about results that match business goals while continuously learning and adapting to new challenges.';
+    'Full stack developer with 6+ years designing and delivering scalable web applications in fintech ' +
+    'and healthcare. My core stack is Angular, Spring Boot and Node.js, with a track record in process ' +
+    'automation, secure API integrations, production reliability and technical leadership. I also modernise ' +
+    'legacy systems and use AI-assisted development to streamline how teams work.';
 }

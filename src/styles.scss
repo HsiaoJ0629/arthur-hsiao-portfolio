@@ -17,35 +17,56 @@ html {
     ),
     density: 0
   ));
+}
 
-  @media (prefers-contrast: more) {
-    @include my-theme.high-contrast-overrides(color-scheme);
-  }
+/* Separate rule: Sass hoists plain declarations above the mixin's output, so they would lose */
+html {
+  /* Material's generated greys are cold; point its surfaces, text and outlines at our warm tokens (both themes) */
+  --mat-sys-background: var(--ground);
+  --mat-sys-surface: var(--surface);
+  --mat-sys-surface-container-low: var(--surface);
+  --mat-sys-surface-container: var(--surface);
+  --mat-sys-surface-container-high: var(--surface);
+  --mat-sys-surface-container-highest: var(--chip);
+  --mat-sys-on-surface: var(--ink);
+  --mat-sys-on-surface-variant: var(--muted);
+  --mat-sys-outline: var(--muted);
+  --mat-sys-outline-variant: var(--line);
+  @include mat.table-overrides((row-item-outline-color: var(--line)));
+}
+
+@media (prefers-contrast: more) {
+  html { @include my-theme.high-contrast-overrides(color-scheme); }
 }
 
 :root {
-  /* Colour: ink + neutrals */
-  --ink: #0B1B2E;
-  --ink-2: #24313F;
-  --ink-hover: #1C3048;
-  --muted: #3F4D5C;
-  --ground: #F3F5F7;
+  /* Colour: ink + neutrals, from the ahdevstudio palette (almond & silver grey, warm night) */
+  --ink: #2A2420;
+  --ink-2: #3A342E;
+  --ink-hover: #3A342E;
+  --muted: #6B5F56;   /* 5.5:1 on --ground */
+  --ground: #F4F2F1;
   --surface: #FFFFFF;
-  --line: #DCE2E8;
-  --line-strong: #C5CFD9;
-  --chip: #EEF2F6;
+  --line: #D9D4C1;
+  --line-strong: #C5AC99;
+  --chip: #EFEFE5;
 
-  /* Colour: accent (#0061A3 is 6.4:1 on white, 5.8:1 on --ground) */
-  --accent: #0061A3;
-  --accent-hover: #004C80;
-  --accent-soft: #E3EDF7;
+  /* Colour: accent, the ahdevstudio slate teal (#2F5D62 is 7.3:1 on white, 6.6:1 on --ground) */
+  --accent: #2F5D62;
+  --accent-hover: #234A4E;
+  --accent-soft: #E0ECEC;
 
   /* Colour: on dark (ink) surfaces */
+  /* Text on filled controls (accent or ink buttons); flips with the theme */
+  --on-fill: #FFFFFF;
+  /* Always-dark bands (demos, contact, code cards) */
+  --band: #2A2420;
   --on-dark: #FFFFFF;
-  --on-dark-muted: #B8C6D4;
-  --on-dark-accent: #9ECAFF;
-  --on-dark-line: #5B6C80;   /* >= 3:1 against --ink, for control borders */
-  --on-dark-divider: #22344A;
+  --on-dark-muted: #B5A99D;
+  --on-dark-surface: #26221E;
+  --on-dark-accent: #8FC1C5;
+  --on-dark-line: #8A7565;   /* >= 3:1 against --ink, for control borders */
+  --on-dark-divider: #3A342E;
 
   /* Colour: status (AA on their soft backgrounds, and as toast fills with white text) */
   --success: #1E6B34;
@@ -74,7 +95,7 @@ html {
   --radius: 16px;
   --radius-lg: 20px;
   --radius-pill: 999px;
-  --shadow-float: 0 30px 60px -30px rgba(11, 27, 46, 0.55);
+  --shadow-float: 0 30px 60px -30px rgba(42, 36, 32, 0.55);
   --shadow-ring: 0 0 0 4px var(--accent-soft);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 0.16s;
@@ -92,6 +113,30 @@ html {
   @include mat.toolbar-overrides((
     container-background-color: var(--surface),
   ));
+}
+
+/* Dark theme: the ahdevstudio "warm night" palette. index.html sets data-theme before first paint. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #F4F2F1;
+  --ink-2: #D9D4C1;
+  --ink-hover: #D9D4C1;
+  --muted: #B5A99D;
+  --ground: #1C1916;
+  --surface: #26221E;
+  --line: #3A342E;
+  --line-strong: #544C45;
+  --chip: #3A342E;
+  --accent: #8FC1C5;
+  --accent-hover: #A9D2D5;
+  --accent-soft: #24383A;
+  --on-fill: #1C1916;
+  --band: #26221E;
+  --on-dark-surface: #1C1916;
+  --success: #7FD69A;
+  --success-soft: #1E3324;
+  --danger: #F2A0A0;
+  --danger-soft: #3A1F1F;
 }
 
 html {
@@ -114,7 +159,7 @@ body {
 a { color: var(--ink); }
 a:hover { color: var(--accent); }
 
-::selection { background: #CDE3F7; color: var(--ink); }
+::selection { background: var(--accent); color: var(--on-fill); }
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -143,14 +188,14 @@ a:hover { color: var(--accent); }
   padding: 10px 18px;
   border-radius: var(--radius-pill);
   background: var(--ink);
-  color: var(--on-dark);
+  color: var(--on-fill);
   font-weight: 600;
   font-size: var(--text-md);
   text-decoration: none;
   transform: translateY(-200%);
   transition: transform var(--dur) var(--ease);
 
-  &:focus-visible { transform: none; color: var(--on-dark); }
+  &:focus-visible { transform: none; color: var(--on-fill); }
 }
 
 main:focus { outline: none; }
@@ -214,7 +259,7 @@ main:focus { outline: none; }
   height: 9px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(0, 97, 163, 0.14);
+  box-shadow: 0 0 0 4px rgba(47, 93, 98, 0.14);
   flex: none;
 }
 
@@ -239,14 +284,14 @@ main:focus { outline: none; }
   &:hover svg { transform: translateX(2px); }
   &:active:not(:disabled) { transform: translateY(1px); }
 
-  &.primary { background: var(--accent); color: var(--on-dark); }
-  &.primary:hover { background: var(--accent-hover); color: var(--on-dark); }
+  &.primary { background: var(--accent); color: var(--on-fill); }
+  &.primary:hover { background: var(--accent-hover); color: var(--on-fill); }
 
-  &.dark { background: var(--ink); color: var(--on-dark); }
-  &.dark:hover { background: var(--ink-hover); color: var(--on-dark); }
+  &.dark { background: var(--ink); color: var(--on-fill); }
+  &.dark:hover { background: var(--ink-hover); color: var(--on-fill); }
 
   &.outline { border-color: var(--ink); color: var(--ink); background: transparent; }
-  &.outline:hover { background: var(--ink); color: var(--on-dark); }
+  &.outline:hover { background: var(--ink); color: var(--on-fill); }
 
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
@@ -325,7 +370,7 @@ table tr.clickable:focus-visible {
 .clickable { cursor: pointer; }
 
 button.tertiary-btn {
-  color: var(--on-dark) !important;
+  color: var(--on-fill) !important;
   background: var(--ink) !important;
 }
 
@@ -341,10 +386,10 @@ button.tertiary-btn:hover {
   border-radius: var(--radius-md);
   font-family: var(--font-body);
   font-size: var(--text-md);
-  box-shadow: 0 12px 32px -12px rgba(11, 27, 46, 0.45);
+  box-shadow: 0 12px 32px -12px rgba(42, 36, 32, 0.45);
   background-position: 18px center;
 
-  &:hover { box-shadow: 0 12px 32px -12px rgba(11, 27, 46, 0.6); }
+  &:hover { box-shadow: 0 12px 32px -12px rgba(42, 36, 32, 0.6); }
 
   @media (max-width: 768px) {
     width: 90% !important;
@@ -357,7 +402,13 @@ button.tertiary-btn:hover {
   }
 }
 
-.toast-container .toast-success { background-color: var(--success); }
-.toast-container .toast-error { background-color: var(--danger); }
-.toast-container .toast-info { background-color: var(--accent); }
+.toast-container .toast-success { background-color: #1E6B34; }
+.toast-container .toast-error { background-color: #8A1C1C; }
+.toast-container .toast-info { background-color: #2F5D62; }
 .toast-container .toast-warning { background-color: #7A4D00; }
+
+/* Print / save as PDF: index.html switches to the light theme first. The hero already has the contact links. */
+@media print {
+  .site-header, .hero-actions, .code-card, #demos, #contact, .no-print { display: none !important; }
+  .role, .services { break-inside: avoid; }
+}

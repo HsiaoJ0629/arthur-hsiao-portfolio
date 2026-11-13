@@ -43,11 +43,24 @@
 .hero-title { font-size: clamp(44px, 6vw, 80px); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
 .hero-title .accent { color: var(--accent); }
 .hero-lede { max-width: 580px; }
+.hero-lede a { color: var(--accent); font-weight: 500; text-underline-offset: 3px; }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.hero-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  font-size: var(--text-md);
+  a { color: var(--accent); font-weight: 500; text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  span { color: var(--muted); }
+  button { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 }
 
 /* Code card */
@@ -56,8 +69,8 @@
   min-width: 0;
   margin: 0;
   border-radius: var(--radius-lg);
-  background: var(--ink);
-  color: #D7DEE6;
+  background: var(--band);
+  color: #F4F2F1;
   box-shadow: var(--shadow-float);
   overflow: hidden;
 
@@ -88,9 +101,9 @@
     overflow: visible;
   }
 
-  .k { color: #9ECAFF; }
-  .s { color: #F2C98A; }
-  .n { color: #B9E3C6; }
+  .k { color: var(--on-dark-accent); }
+  .s { color: #E3B341; }
+  .n { color: #C5AC99; }
 }
 
 /* Fact strip */
@@ -167,8 +180,9 @@
 }
 
 /* Live demos */
-.demos-band { background: var(--ink); color: var(--on-dark); }
+.demos-band { background: var(--band); color: var(--on-dark); }
 .demos-band .section-head > p { color: var(--on-dark-muted); }
+.demos-band .section-head a { color: var(--on-dark-accent); }
 
 .demos {
   display: grid;
@@ -183,7 +197,7 @@
   padding: 32px;
   border: 1px solid var(--on-dark-divider);
   border-radius: var(--radius-lg);
-  background: #12263D;
+  background: var(--on-dark-surface);
   color: var(--on-dark);
   text-decoration: none;
   transition: transform var(--dur) var(--ease), border-color var(--dur);
@@ -249,7 +263,7 @@
   gap: 16px;
   margin-top: auto;
 
-  .tag { background: transparent; border: 1px solid var(--on-dark-line); color: #DCE6F0; }
+  .tag { background: transparent; border: 1px solid var(--on-dark-line); color: #F4F2F1; }
 }
 
 .go {

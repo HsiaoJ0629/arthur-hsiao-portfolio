@@ -23,21 +23,25 @@ export class HistoryComponent {
   workHistorys: WorkHistory[] = [
     {
       company: 'Attvest Finance',
-      role: 'Developer',
+      role: 'Senior Developer',
       sector: 'Fintech',
       start_year: 2022,
       end_year: 'Present',
       responsibilities: [
-        'Designed and implemented scalable backend systems using Java and Spring Boot.',
-        'Developed dynamic, user-friendly frontend interfaces with Angular and Bootstrap.',
-        'Led technology research initiatives to integrate new tools, improving team efficiency.',
-        'Mentored junior developers, growing their technical skills and contributing to project success.',
-        'Streamlined business processes with efficient IT solutions, increasing productivity.',
+        'Design and maintain the full stack systems behind 1,000+ loan applications a month: a Loan Origination System, CRM and Online Acceptance platform, built in Java (Spring Boot) and Angular.',
+        'Led automated workflows and AWS Textract OCR for invoice data extraction, cutting manual data entry by ~70% and saving an estimated 20+ hours a month.',
+        'Architected API integrations with illion BankFeeds (bank transaction data) and SendGrid (transactional email), enabling end-to-end digital loan processing.',
+        'Implemented MFA (OTP/TOTP) across the financial platforms, ensuring compliance with Australian financial security standards.',
+        'Built a C# (.NET Framework) backend service to replace slow third-party API calls, making data fetching ~70% faster and letting us customise the response data.',
+        'Built a Sales & Client Training Portal from scratch, improving product adoption and reducing client onboarding time by ~30%.',
+        'Set team coding standards and built a Markdown onboarding knowledge base with Claude Code, cutting new-developer ramp-up time by ~50%.',
+        'Own production issues end to end, resolving incidents quickly to keep broker-facing operations running.',
       ],
       skills: [
-        'Java', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Angular', 'Angular Material', 'Bootstrap',
-        'Spring Boot', 'MySQL', 'Docker', 'GIT', 'WildFly', 'RESTful APIs', 'Agile Development',
-        'Microservices Architecture', 'AWS S3', 'AWS Textract',
+        'Java', 'TypeScript', 'JavaScript', 'C#', 'HTML', 'CSS', 'SASS', 'Angular', 'Angular Material', 'Bootstrap',
+        'Spring Boot', '.NET Framework', 'MySQL', 'Docker', 'Git', 'Bitbucket', 'Jenkins', 'WildFly', 'RESTful APIs', 'Agile Development',
+        'Microservices Architecture', 'AWS S3', 'AWS Textract', 'MFA (OTP/TOTP)', 'illion BankFeeds',
+        'SendGrid', 'Claude Code',
       ],
     },
     {
@@ -47,18 +51,23 @@ export class HistoryComponent {
       start_year: 2020,
       end_year: 2022,
       responsibilities: [
-        'Built and maintained web applications with Angular on the frontend and Node.js/Express.js on the backend.',
-        'Managed PostgreSQL databases, ensuring data integrity and performance.',
-        'Enhanced user interfaces with Angular Material and CSS, improving customer satisfaction.',
-        'Provided prompt, effective customer support through online meetings and phone calls.',
-        'Used GIT for version control to keep collaboration smooth across the team.',
+        'Led the full migration of a legacy Patient Administration System to a modern Angular and Node.js stack, improving performance and reducing maintenance overhead by ~40%.',
+        'Developed the Patient Administration System and an Online Booking Platform with a real-time synchronised calendar, scheduling 10+ clinical resources across departments.',
+        'Designed and maintained PostgreSQL schemas for sensitive medical records; query optimisations cut average report load time by ~35%.',
+        'Delivered technical consultations and system demonstrations to stakeholders, and reduced post-launch support tickets through proactive issue resolution.',
       ],
       skills: [
         'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Angular', 'Angular Material', 'Bootstrap',
-        'Node.js', 'Express.js', 'PostgreSQL', 'GIT', 'RESTful APIs',
+        'Node.js', 'Express.js', 'PostgreSQL', 'Git', 'RESTful APIs',
       ],
     },
   ];
+
+  education = {
+    degree: 'Master of IT (Computer Science)',
+    school: 'Queensland University of Technology (QUT)',
+    focus: 'Focus areas: Artificial Intelligence, Machine Learning and Project Management.',
+  };
 
   uses(wh: WorkHistory): boolean {
     return !!this.selectedSkill && wh.skills.includes(this.selectedSkill);

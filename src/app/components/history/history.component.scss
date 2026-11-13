@@ -30,6 +30,9 @@
   @media (max-width: 600px) { padding: 24px 20px; }
 }
 
+.edu { margin-top: 20px; }
+.focus { margin: 0; color: var(--ink-2); font-size: var(--text-base); }
+
 .top {
   display: flex;
   flex-wrap: wrap;
@@ -65,7 +68,7 @@
   padding: 4px 10px;
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: var(--on-dark);
+  color: var(--on-fill);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
 }
@@ -97,5 +100,5 @@
     font-size: 12.5px;
   }
 
-  li.on { background: var(--accent); color: var(--on-dark); }
+  li.on { background: var(--accent); color: var(--on-fill); }
 }

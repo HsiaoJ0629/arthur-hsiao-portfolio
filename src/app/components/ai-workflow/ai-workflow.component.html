@@ -1,0 +1,50 @@
+<section id="ai" class="page-wrap section ai">
+  <div class="head">
+    <div class="head-copy">
+      <span class="eyebrow accent-eyebrow">03 — Working with AI</span>
+      <h2 class="h2">How I build with Claude</h2>
+    </div>
+    <p class="muted">
+      Claude Code is my main coding agent. It does the heavy reading and the first drafts; planning, review and
+      testing stay with me. At Attvest I used it to build the team’s onboarding knowledge base, cutting
+      new-developer ramp-up time by about 50%.
+    </p>
+  </div>
+
+  <div class="layout">
+    <div>
+      <ol class="steps" aria-label="My workflow with Claude Code">
+        @for (s of steps; track s.title) {
+          <li>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
+        }
+      </ol>
+      <ul class="tag-list tools" aria-label="Claude Code features I use">
+        @for (t of tools; track t) {
+          <li class="tag">{{ t }}</li>
+        }
+      </ul>
+    </div>
+
+    <aside class="surface-panel studio" aria-labelledby="studio-heading">
+      <span class="eyebrow">Side project · ahdevstudio.com</span>
+      <h3 id="studio-heading" class="panel-title">AH Dev Studio</h3>
+      <p>
+        My site of field-tested guides for building with Claude Code, MCP and Gemini. Each of the 20+ guides comes
+        from a project I shipped, with the real commands, prompts and config, what the AI got wrong and how I fixed it.
+      </p>
+      <p class="hint">Built with Angular 22, fully prerendered, and hosted on Cloudflare Pages with a strict CSP.</p>
+      <ul class="guides" aria-label="Example guides">
+        @for (g of guides; track g.slug) {
+          <li><a [href]="studioUrl + '/guide/' + g.slug" target="_blank" rel="noopener">{{ g.title }}</a></li>
+        }
+      </ul>
+      <a class="btn-pill outline" [href]="studioUrl" target="_blank" rel="noopener">
+        Visit AH Dev Studio
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </aside>
+  </div>
+</section>

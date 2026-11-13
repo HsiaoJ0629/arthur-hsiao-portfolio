@@ -15,11 +15,13 @@ export class SkillsComponent {
   @Output() selectSkill = new EventEmitter<string>();
 
   skills: SkillGroup[] = [
-    { category: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
+    { category: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'C#', 'HTML', 'CSS', 'SASS'] },
     { category: 'Frontend', items: ['Angular', 'Angular Material', 'Bootstrap'] },
-    { category: 'Backend', items: ['Spring Boot', 'Node.js', 'Express.js'] },
+    { category: 'Backend', items: ['Spring Boot', '.NET Framework', 'Node.js', 'Express.js'] },
     { category: 'Databases', items: ['MySQL', 'PostgreSQL'] },
-    { category: 'Tools', items: ['Docker', 'GIT', 'WildFly', 'AWS S3', 'AWS Textract'] },
+    { category: 'Tools', items: ['Docker', 'Git', 'Bitbucket', 'Jenkins', 'WildFly', 'AWS S3', 'AWS Textract'] },
+    { category: 'Integrations & security', items: ['MFA (OTP/TOTP)', 'illion BankFeeds', 'SendGrid'] },
+    { category: 'AI-assisted development', items: ['Claude Code'] },
     { category: 'Practices', items: ['RESTful APIs', 'Agile Development', 'Microservices Architecture'] },
   ];
 

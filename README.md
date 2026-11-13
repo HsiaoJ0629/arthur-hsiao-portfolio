@@ -1,133 +1,58 @@
-# Arthur Hsiao - Full Stack Developer Portfolio
+# Arthur Hsiao — Full Stack Developer
 
-Demo: https://hsiaoj0629.github.io/arthur-hsiao-portfolio/home
+**Live site:** https://hsiaoj0629.github.io/arthur-hsiao-portfolio/home
 
-A professional portfolio website showcasing my skills, experience, and projects. Built with Angular 19, Angular Material, and modern web technologies.
+[![Portfolio home page](public/og-image.png)](https://hsiaoj0629.github.io/arthur-hsiao-portfolio/home)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.11.
+My portfolio: experience, skills and two demos you can try in the browser. It is an Angular 19 app, prerendered to static HTML and hosted on GitHub Pages.
 
-## Features
+## The demos
 
-- **Professional Home Page** with hero section and quick stats
-- **About Me** section with professional summary, skills, and work history
-- **Interactive Demo** showcasing full-stack development capabilities
-- **Contact Page** with email, LinkedIn, and GitHub links
-- **Responsive Design** optimized for all devices
-- **Server-Side Rendering (SSR)** for better SEO and performance
-- **Modern UI/UX** with smooth animations and Material Design
+### MFA (TOTP) — [try it](https://hsiaoj0629.github.io/arthur-hsiao-portfolio/mfa-demo)
 
-## Important: Update Your Information
+Time-based one-time passwords (RFC 6238) written from scratch on the Web Crypto API, with no OTP library.
 
-Before deploying, make sure to update:
+- An authenticator and a server-side verifier, side by side
+- SHA-1, SHA-256 and SHA-512, with 6 or 8 digits
+- The verifier handles clock drift (±1 step), replay protection, lockout after 5 failures and constant-time comparison
+- Unit tests check the official RFC 4226, RFC 6238 and RFC 4648 test vectors
 
-1. **Contact Component** (`src/app/components/contact/contact.component.ts`):
-   - Update `linkedInUrl` with your actual LinkedIn profile URL
-   - Update `githubUrl` with your actual GitHub profile URL
+Code: [src/app/service/totp/](src/app/service/totp/)
 
-2. **Personal Information**: Review and update all personal details throughout the application to match your current information.
+### Product management — [try it](https://hsiaoj0629.github.io/arthur-hsiao-portfolio/demo)
 
-## Development server
+A product table backed by the public [DummyJSON](https://dummyjson.com/) REST API.
 
-To start a local development server, run:
+- Server-side search and pagination, client-side sorting
+- Add and edit products in a dialog, with success and error notifications
+- DummyJSON simulates writes, so changes are not saved
 
-```bash
-ng serve
-```
+Code: [src/app/components/demo/](src/app/components/demo/)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech
 
-## Code scaffolding
+| Area | Technology |
+|---|---|
+| Framework | Angular 19 (standalone components) |
+| UI | Angular Material, Bootstrap 5, SCSS with light and dark themes |
+| Data | `HttpClient` and RxJS |
+| Rendering | Every route prerendered to static HTML |
+| Tests | Karma and Jasmine |
+| Deploy | GitHub Actions to GitHub Pages on every push to `master` |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it locally
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Needs Node 20.
 
 ```bash
-ng generate --help
+npm install
+npm start            # dev server at http://localhost:4200/
+npm test             # unit tests
+npm run build:ghpages   # static build, as deployed
 ```
 
-## Building
+## Contact
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Deploying to GitHub Pages
-
-This project is configured for deployment to GitHub Pages. There are two methods available:
-
-### Method 1: Automatic Deployment with GitHub Actions (Recommended)
-
-1. **Enable GitHub Pages in your repository:**
-   - Go to your repository on GitHub
-   - Navigate to **Settings** → **Pages**
-   - Under **Source**, select **GitHub Actions**
-
-2. **Push your code to GitHub:**
-   ```bash
-   git add .
-   git commit -m "Configure GitHub Pages deployment"
-   git push origin main
-   ```
-
-3. **The workflow will automatically:**
-   - Build your Angular app for static hosting
-   - Deploy it to GitHub Pages
-   - Your site will be available at `https://[username].github.io/arthur-hsiao-portfolio/`
-
-**Note:** The workflow triggers on pushes to the `main` branch. If your default branch is `master`, update `.github/workflows/deploy.yml` to use `master` instead.
-
-### Method 2: Manual Deployment
-
-1. **Build for GitHub Pages:**
-   ```bash
-   npm run build:ghpages
-   ```
-
-2. **Deploy using angular-cli-ghpages:**
-   ```bash
-   npm run deploy:ghpages
-   ```
-
-   On first deployment, you may be prompted to authenticate with GitHub.
-
-3. **Configure GitHub Pages:**
-   - Go to your repository on GitHub
-   - Navigate to **Settings** → **Pages**
-   - Under **Source**, select the `gh-pages` branch and `/ (root)` folder
-
-### Important Notes
-
-- **Base Href:** The app is configured with base href `/arthur-hsiao-portfolio/` for GitHub Pages. If your repository has a different name, update the `--base-href` flag in `package.json` scripts.
-- **Custom Domain:** If you're using a custom domain, change the base href to `/` in the build script.
-- **SSR:** GitHub Pages only supports static sites, so SSR is disabled for the `ghpages` build configuration.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Email: arthurh@ahdevstudio.com
+- LinkedIn: https://www.linkedin.com/in/arthur-hsiao-2874bb172/
+- Guides on building with Claude Code: https://ahdevstudio.com

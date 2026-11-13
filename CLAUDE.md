@@ -40,6 +40,7 @@ npx ng test --watch=false --browsers=ChromeHeadless --include=src/app/service/to
 - **Everything is prerendered:** `app.routes.server.ts` uses `RenderMode.Prerender` for every route. Code must not touch `window`/`document` at construction time without a browser check.
 - **GitHub Pages is static:** don't add Express API endpoints in `server.ts` that the live site depends on, because the `ghpages` build has no server.
 - **Style budgets:** component SCSS triggers a warning above 4 kB and fails the `ghpages` build above 8 kB. Put shared styles in `src/styles.scss`.
+- **Theming:** colours are CSS custom properties in `src/styles.scss`, taken from the ahdevstudio palette (slate teal accent). The dark theme is the `:root[data-theme='dark']` block; an inline script in `src/index.html` sets `data-theme` before first paint (saved choice, else system preference) and the header button toggles it. Use `--on-fill` for text on accent/ink-filled controls and `--band` for always-dark sections; don't hard-code colours in components.
 - **Keep skill names in sync:** a skill name in `history.component.ts` must match `skills.component.ts` exactly.
 
 ---
@@ -80,13 +81,14 @@ The app shell ([app.component.html](src/app/app.component.html)) always shows th
 
 ```
 AppComponent
-├── HeaderComponent          brand + nav (What I do / Experience / Demos) + "Get in touch"; "Demos" links to /home#demos and is highlighted on any demo page
+├── HeaderComponent          brand + nav (What I do / Experience / AI / Demos) + theme switch + "Get in touch"; "Demos" links to /home#demos and is highlighted on any demo page
 ├── <router-outlet>
 │   ├── HomeComponent        hero, services ("What I do"), teasers for both demos
-│   │   └── AboutComponent   "Experience" section
-│   │       ├── SummaryComponent   professional summary text
-│   │       ├── SkillsComponent    grouped skill chips (clickable filter)
-│   │       └── HistoryComponent   work history timeline
+│   │   ├── AboutComponent   "Experience" section
+│   │   │   ├── SummaryComponent   professional summary text
+│   │   │   ├── SkillsComponent    grouped skill chips (clickable filter)
+│   │   │   └── HistoryComponent   work history timeline
+│   │   └── AiWorkflowComponent   "Working with AI" section: Claude Code workflow + AH Dev Studio card
 │   ├── DemoComponent        Material table of products (starts with DemoNavComponent)
 │   │   └── ProductEditDialogComponent   (MatDialog) add / edit a product
 │   └── MfaDemoComponent     TOTP authenticator + server verifier, side by side (starts with DemoNavComponent)
@@ -155,7 +157,8 @@ All the portfolio content is hard-coded in the component classes:
 | Professional summary | [summary.component.ts](src/app/components/summary/summary.component.ts) |
 | Skill groups | [skills.component.ts](src/app/components/skills/skills.component.ts) |
 | Work history (company, role, years, responsibilities, skills) | [history.component.ts](src/app/components/history/history.component.ts) |
-| Email, LinkedIn URL | [contact.component.ts](src/app/components/contact/contact.component.ts) |
+| Email, LinkedIn, GitHub and AH Dev Studio URLs | [profile.ts](src/app/profile.ts) |
+| Claude workflow steps, AH Dev Studio guide links | [ai-workflow.component.ts](src/app/components/ai-workflow/ai-workflow.component.ts) |
 | Page titles | [app.routes.ts](src/app/app.routes.ts) |
 
 Global styles are in [src/styles.scss](src/styles.scss), and the Material theme colours are in [_theme-colors.scss](_theme-colors.scss).

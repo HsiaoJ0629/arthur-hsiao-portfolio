@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(243, 245, 247, 0.88);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
   backdrop-filter: saturate(140%) blur(10px);
   /* Hairline so content scrolling under the translucent bar stays separated */
   border-bottom: 1px solid var(--line);
@@ -35,7 +35,7 @@
   height: 44px;
   border-radius: 10px;
   background: var(--ink);
-  color: var(--on-dark);
+  color: var(--on-fill);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,10 +98,33 @@
   font-weight: 600;
   text-decoration: none;
   background: var(--ink);
-  color: var(--on-dark);
+  color: var(--on-fill);
   transition: background-color var(--dur);
 
-  &:hover { background: var(--ink-hover); color: var(--on-dark); }
+  &:hover { background: var(--ink-hover); color: var(--on-fill); }
+}
+
+/* Theme switch: shows the moon in light mode, the sun in dark mode */
+.theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--dur), border-color var(--dur);
+
+  &:hover { background: var(--chip); border-color: var(--ink); }
+  .sun { display: none; }
+}
+
+:host-context([data-theme='dark']) .theme {
+  .sun { display: block; }
+  .moon { display: none; }
 }
 
 /* Phones: brand + CTA on one row, section links below; header scrolls away
@@ -110,7 +133,8 @@
   .site-header { position: static; }
   .bar { padding-top: 12px; padding-bottom: 8px; row-gap: 4px; }
   .name { display: none; }
-  .cta { order: 2; margin-left: auto; }
+  .theme { order: 2; margin-left: auto; }
+  .cta { order: 2; }
   .nav {
     order: 3;
     width: 100%;

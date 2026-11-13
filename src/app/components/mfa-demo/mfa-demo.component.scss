@@ -41,7 +41,7 @@ code { color: inherit; }
   }
 
   button:hover { color: var(--accent); background: var(--surface); }
-  button[aria-pressed='true'] { background: var(--ink); color: var(--on-dark); }
+  button[aria-pressed='true'] { background: var(--ink); color: var(--on-fill); }
 }
 
 .code-box {
@@ -51,7 +51,7 @@ code { color: inherit; }
   gap: 10px;
   padding: 24px;
   border-radius: var(--radius);
-  background: var(--ink);
+  background: var(--band);
   color: var(--on-dark);
 
   .eyebrow, .hint { color: var(--on-dark-muted); }
@@ -72,7 +72,7 @@ code { color: inherit; }
   background: rgba(255, 255, 255, 0.15);
   overflow: hidden;
 
-  span { display: block; height: 100%; background: #7CC4FF; transition: width 1s linear; }
+  span { display: block; height: 100%; background: var(--on-dark-accent); transition: width 1s linear; }
 }
 
 .details {

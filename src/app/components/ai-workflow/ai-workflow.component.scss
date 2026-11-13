@@ -1,0 +1,80 @@
+/* A white band, so it reads as its own section between Experience and the dark demos band */
+:host {
+  display: block;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.ai { display: flex; flex-direction: column; gap: 48px; }
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  > p { margin: 0; max-width: 440px; }
+}
+
+.head-copy { display: flex; flex-direction: column; gap: 12px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+
+  li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 4px 16px;
+    padding: 20px 28px;
+    border-top: 1px solid var(--line);
+  }
+  li:first-child { border-top: 0; }
+
+  li::before {
+    content: counter(step, decimal-leading-zero);
+    grid-row: span 2;
+    padding-top: 3px;
+    font-family: var(--font-mono);
+    font-size: var(--text-md);
+    color: var(--accent);
+  }
+
+  h3 { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; }
+  p { grid-column: 2; margin: 0; color: var(--muted); font-size: var(--text-base); }
+
+  @media (max-width: 600px) { li { padding: 16px 20px; } }
+}
+
+.tools { margin-top: 20px; }
+
+.studio {
+  p { margin: 0; }
+  .btn-pill { align-self: flex-start; }
+}
+
+.guides {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li { border-top: 1px solid var(--line); }
+  a { display: block; padding: 12px 0; font-weight: 500; color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+}

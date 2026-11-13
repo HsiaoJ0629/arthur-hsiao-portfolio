@@ -1,7 +1,7 @@
 :host { display: block; }
 
 .contact {
-  background: var(--ink);
+  background: var(--band);
   color: var(--on-dark);
 }
 
@@ -41,7 +41,7 @@
 }
 
 .link {
-  flex: 1 1 340px;
+  flex: 1 1 260px;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -53,8 +53,9 @@
 
   &:hover { transform: translateY(-2px); }
 
-  &.light { background: var(--surface); color: var(--ink); }
-  &.light:hover { background: var(--accent-soft); color: var(--ink); }
+  /* White card in both themes */
+  &.light { background: var(--on-dark); color: #2A2420; }
+  &.light:hover { background: var(--on-dark-accent); color: #2A2420; }
 
   /* --on-dark-line keeps the card edge at >= 3:1 against the ink background */
   &.ghost { border: 1.5px solid var(--on-dark-line); color: var(--on-dark); }
