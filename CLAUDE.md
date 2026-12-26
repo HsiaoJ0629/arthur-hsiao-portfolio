@@ -81,9 +81,9 @@ The app shell ([app.component.html](src/app/app.component.html)) always shows th
 
 ```
 AppComponent
-├── HeaderComponent          brand + nav (What I do / Experience / AI / Demos) + theme switch + "Get in touch"; "Demos" links to /home#demos and is highlighted on any demo page
+├── HeaderComponent          brand + nav (What I do / Experience / AI / Projects / Demos) + theme switch + "Get in touch"; "Demos" links to /home#demos and is highlighted on any demo page
 ├── <router-outlet>
-│   ├── HomeComponent        hero, services ("What I do"), teasers for both demos
+│   ├── HomeComponent        hero, services ("What I do"), project cards, teasers for both demos
 │   │   ├── AboutComponent   "Experience" section
 │   │   │   ├── SummaryComponent   professional summary text
 │   │   │   ├── SkillsComponent    grouped skill chips (clickable filter)
@@ -149,12 +149,12 @@ All the portfolio content is hard-coded in the component classes:
 
 | Content | File |
 |---|---|
-| Services ("What I do"), demo feature list | [home.component.ts](src/app/components/home/home.component.ts) |
+| Services ("What I do"), project cards, demo feature list | [home.component.ts](src/app/components/home/home.component.ts) |
 | Professional summary | [summary.component.ts](src/app/components/summary/summary.component.ts) |
 | Skill groups | [skills.component.ts](src/app/components/skills/skills.component.ts) |
 | Work history (company, role, years, responsibilities, skills) | [history.component.ts](src/app/components/history/history.component.ts) |
-| Email, LinkedIn, GitHub and AH Dev Studio URLs | [profile.ts](src/app/profile.ts) |
-| Claude workflow steps, AH Dev Studio guide links | [ai-workflow.component.ts](src/app/components/ai-workflow/ai-workflow.component.ts) |
+| Email, LinkedIn, GitHub, AH Dev Studio and Leftover URLs | [profile.ts](src/app/profile.ts) |
+| Claude workflow steps, agent-loop link, AH Dev Studio guide links | [ai-workflow.component.ts](src/app/components/ai-workflow/ai-workflow.component.ts) |
 | Page titles | [app.routes.ts](src/app/app.routes.ts) |
 
 Global styles are in [src/styles.scss](src/styles.scss), and the Material theme colours are in [_theme-colors.scss](_theme-colors.scss).

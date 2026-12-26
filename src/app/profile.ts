@@ -5,6 +5,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/HsiaoJ0629',
   studioUrl: 'https://ahdevstudio.com',
   sourceUrl: 'https://github.com/HsiaoJ0629/arthur-hsiao-portfolio',
+  leftoverUrl: 'https://hsiaoj0629.github.io/leftover/',
 };
 
 export const MAILTO = `mailto:${PROFILE.email}?subject=${encodeURIComponent('Portfolio Contact')}`;

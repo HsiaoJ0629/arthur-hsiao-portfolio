@@ -410,5 +410,5 @@ button.tertiary-btn:hover {
 /* Print / save as PDF: index.html switches to the light theme first. The hero already has the contact links. */
 @media print {
   .site-header, .hero-actions, .code-card, #demos, #contact, .no-print { display: none !important; }
-  .role, .services { break-inside: avoid; }
+  .role, .services, .projects > li { break-inside: avoid; }
 }

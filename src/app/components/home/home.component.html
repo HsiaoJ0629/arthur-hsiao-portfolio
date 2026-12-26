@@ -83,12 +83,38 @@
 <!-- Working with AI: Claude Code workflow + AH Dev Studio -->
 <app-ai-workflow></app-ai-workflow>
 
+<!-- Projects -->
+<section id="projects" class="page-wrap section stack">
+  <div class="section-head">
+    <div class="head-copy">
+      <span class="eyebrow accent-eyebrow">04 — Projects</span>
+      <h2 class="h2">What I build on my own time</h2>
+    </div>
+    <p class="muted">Public code, built with Claude Code. Each README covers the design choices and the known limits.</p>
+  </div>
+  <ul class="projects">
+    @for (p of projects; track p.url) {
+      <li class="surface-panel">
+        <span class="eyebrow">{{ p.area }}</span>
+        <h3 class="panel-title">{{ p.title }}</h3>
+        <p>{{ p.text }}</p>
+        <ul class="tag-list" [attr.aria-label]="p.title + ' technologies'">
+          @for (t of p.tags; track t) {
+            <li class="tag">{{ t }}</li>
+          }
+        </ul>
+        <a [href]="p.url" target="_blank" rel="noopener" [attr.aria-label]="'View ' + p.title + ' on GitHub'">View on GitHub</a>
+      </li>
+    }
+  </ul>
+</section>
+
 <!-- Live demos -->
 <section id="demos" class="demos-band on-dark">
   <div class="page-wrap section stack">
     <div class="section-head">
       <div class="head-copy">
-        <span class="eyebrow accent-eyebrow">04 — Live demos</span>
+        <span class="eyebrow accent-eyebrow">05 — Live demos</span>
         <h2 class="h2">Working code, not screenshots</h2>
       </div>
       <p>Both run entirely in your browser. Open one and try it, or <a [href]="profile.sourceUrl" target="_blank" rel="noopener">read the source on GitHub</a>.</p>
@@ -160,5 +186,9 @@
         </div>
       </a>
     </div>
+    <p class="also">
+      Also live: <a [href]="profile.leftoverUrl" target="_blank" rel="noopener">Leftover</a>, a budget calculator
+      that shows what’s left after bills and savings. Your numbers stay in your browser.
+    </p>
   </div>
 </section>

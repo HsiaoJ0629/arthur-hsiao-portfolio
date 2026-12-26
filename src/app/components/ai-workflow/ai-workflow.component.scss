@@ -1,8 +1,9 @@
-/* A white band, so it reads as its own section between Experience and the dark demos band */
+/* A white band, so it reads as its own section between Experience and Projects */
 :host {
   display: block;
   background: var(--surface);
   border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .ai { display: flex; flex-direction: column; gap: 48px; }
@@ -58,6 +59,12 @@
   p { grid-column: 2; margin: 0; color: var(--muted); font-size: var(--text-base); }
 
   @media (max-width: 600px) { li { padding: 16px 20px; } }
+}
+
+.agent-loop {
+  margin: 20px 0 0;
+  a { font-weight: 500; color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
 }
 
 .tools { margin-top: 20px; }

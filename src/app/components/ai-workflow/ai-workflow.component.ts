@@ -19,6 +19,7 @@ interface Guide {
 })
 export class AiWorkflowComponent {
   studioUrl = PROFILE.studioUrl;
+  agentLoopUrl = `${PROFILE.githubUrl}/rental-proof/blob/main/docs/ai-workflow.md`;
 
   steps: Step[] = [
     { title: 'Plan', text: 'Split the change into small steps in a roadmap file, so every session has a clear place to stop.' },

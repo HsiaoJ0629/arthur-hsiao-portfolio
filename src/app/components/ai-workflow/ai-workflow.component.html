@@ -21,6 +21,11 @@
           </li>
         }
       </ol>
+      <p class="agent-loop">
+        On bigger builds, separate agents plan, criticise and write each step, so the AI that writes the code never
+        checks its own work. On Rental Proof, an agent told to break a finished milestone found five real bugs while
+        every normal test passed. <a [href]="agentLoopUrl" target="_blank" rel="noopener">See what the checks caught</a>
+      </p>
       <ul class="tag-list tools" aria-label="Claude Code features I use">
         @for (t of tools; track t) {
           <li class="tag">{{ t }}</li>
